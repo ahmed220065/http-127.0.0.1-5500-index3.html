@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة مهام يومية فاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF8F0;
+            color: #5a4a3a;
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* الزخارف الدقيقة */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23f0e6d2' fill-opacity='0.3' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title {
+            color: #b89a7e;
+            font-family: 'Scheherazade New', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            line-height: 1.3;
+        }
+
+        .motivational-text {
+            font-size: 1.3rem;
+            color: #8a735c;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(248, 240, 229, 0.5);
+            border-radius: 10px;
+            border-right: 3px solid #e6d5c1;
+            font-weight: 500;
+        }
+
+        .sections-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            background-color: rgba(255, 253, 250, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f5efe6;
+        }
+
+        .section-title {
+            color: #a0846c;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #e6d5c1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 10px;
+            border-bottom: 1px solid #f5efe6;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item:hover {
+            background-color: rgba(248, 240, 229, 0.3);
+            border-radius: 8px;
+        }
+
+        .task-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d4b89a;
+            border-radius: 50%;
+            margin-left: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox:checked {
+            background-color: #d4b89a;
+            border-color: #d4b89a;
+        }
+
+        .task-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 16px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .task-text {
+            flex-grow: 1;
+            font-size: 1.1rem;
+            color: #5a4a3a;
+        }
+
+        .task-text:focus {
+            outline: none;
+            background-color: rgba(248, 240, 229, 0.5);
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .notes-section {
+            min-height: 150px;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 150px;
+            border: 1px solid #f5efe6;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            color: #5a4a3a;
+            background-color: rgba(255, 253, 250, 0.9);
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #d4b89a;
+            box-shadow: 0 0 0 2px rgba(212, 184, 154, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #e6d5c1;
+            color: #8a735c;
+            font-size: 1.2rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #d4b89a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #c0a284;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(212, 184, 154, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #a0846c;
+            border: 2px solid #e6d5c1;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(230, 213, 193, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+            margin-right: 10px;
+        }
+
+        .task-action-btn {
+            background: none;
+            border: none;
+            color: #b89a7e;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-action-btn:hover {
+            background-color: rgba(184, 154, 126, 0.1);
+            color: #8a735c;
+        }
+
+        .new-task-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px dashed #e6d5c1;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            color: #5a4a3a;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .new-task-input:focus {
+            outline: none;
+            border-color: #d4b89a;
+            border-style: solid;
+        }
+
+        /* تعديلات للجوال */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .motivational-text {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* تحسينات للعرض على الشاشات الكبيرة */
+        @media (min-width: 1200px) {
+            .container {
+                padding: 50px;
+            }
+        }
+        .navbar {
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 30px rgba(180, 160, 130, 0.15);
+      text-align: center;
+    }
+    .navbar a {
+      display: inline-block;
+      padding: 16px 20px;
+      margin: 0 8px;
+      font-size: 17px;
+      color: #8B7B5E;
+      text-decoration: none;
+      border-radius: 16px;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .navbar a:hover, .navbar a.active {
+      background: #B8966B;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    </style>
+</head>
+<body>
+    <!-- الناف بار الفاخر -->
+  <div class="navbar">
+    <a href="index2.html" class="active">الاول</a>
+    <a href="./index3.html">📅 الاتاني</a>
+   
+  </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">بسم الله وعلى بركة الله 🌿✨<br>يوم جديد مليان خير وإنجاز وبركة</h1>
+            <div class="motivational-text" id="motivationalText">اليوم هو هدية جديدة من الله، استثمرها في ما يقربك إليه ويسعد قلبك 🌼</div>
+        </div>
+        
+        <div class="sections-container">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-tasks"></i> المهام الأساسية</h2>
+                <ul class="task-list" id="taskList">
+                    <!-- المهام ستُضاف هنا ديناميكيًا -->
+                </ul>
+                
+                <div class="new-task-form">
+                    <input type="text" class="new-task-input" id="newTaskInput" placeholder="أضف مهمة جديدة هنا ثم اضغط زر الإضافة ➕">
+                </div>
+            </div>
+            
+            <div class="section notes-section">
+                <h2 class="section-title"><i class="fas fa-pen"></i> ملاحظات اليوم أو أفكار عشوائية أو شكر وامتنان</h2>
+                <textarea class="notes-textarea" id="notesTextarea" placeholder="اكتب هنا ملاحظاتك، أفكارك العشوائية، أو أشياء تشكر الله عليها اليوم... 🌟"></textarea>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>النهاردة هيبقى يوم عظيم بإذن الله 🤍</p>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> إضافة مهمة
+                </button>
+                <button class="btn btn-secondary" id="clearCompletedBtn">
+                    <i class="fas fa-check-double"></i> مسح المكتمل
+                </button>
+                <button class="btn btn-secondary" id="saveListBtn">
+                    <i class="fas fa-save"></i> حفظ القائمة
+                </button>
+                <button class="btn btn-secondary" id="changeMotivationBtn">
+                    <i class="fas fa-refresh"></i> تغيير التحفيز
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قائمة الجمل التحفيزية (يتم تغييرها عشوائياً)
+        const motivationalPhrases = [
+            "اليوم هو بداية جديدة، املأه بالإنجازات والأمل 🌞",
+            "لا تؤجل عمل اليوم إلى الغد، فاللحظة الحالية هي كل ما تملك ☀️",
+            "كل خطوة صغيرة تقودك إلى تحقيق كبير، ابدأ الآن 🚶‍♂️✨",
+            "أنت أقوى مما تتصور، قادر على تحقيق كل ما تحلم به 💪",
+            "اليوم فرصة ذهبية لتعيش لحظات جميلة وتصنع ذكريات رائعة 🌟",
+            "اجعل يومك مليئاً بالطاقة الإيجابية والعطاء 🌻",
+            "النجاح يبدأ بخطوة، والإرادة تصنع المعجزات 🏆",
+            "استمتع بكل لحظة في يومك، واشكر الله على نعمه الكثيرة 🙏",
+            "لا تنتظر الظروف المثالية، ابدأ من حيث أنت وبما تملك 🌱",
+            "يومك مرآة لأفكارك، فاجعلها إيجابية مشرقة 🌞"
+        ];
+
+        // المهام الافتراضية
+        const defaultTasks = [
+            "قراءة وردي اليومي من القرآن الكريم 📖",
+            "ممارسة الرياضة أو المشي لمدة 30 دقيقة 🏃‍♂️",
+            "تعلم شيء جديد أو قراءة كتاب مفيد 🧠",
+            "القيام بعمل خير أو مساعدة شخص محتاج 🤲",
+            "ترتيب وتنظيم مكان العمل أو الغرفة 🗂️",
+            "التواصل مع الأهل والأصدقاء المقربين 👨‍👩‍👧‍👦",
+            "التخطيط لليوم التالي قبل النوم 📝",
+            "تناول وجبات صحية في مواعيدها 🥗"
+        ];
+
+        // العناصر الرئيسية في الصفحة
+        const motivationalText = document.getElementById('motivationalText');
+        const taskList = document.getElementById('taskList');
+        const newTaskInput = document.getElementById('newTaskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+        const saveListBtn = document.getElementById('saveListBtn');
+        const changeMotivationBtn = document.getElementById('changeMotivationBtn');
+        const notesTextarea = document.getElementById('notesTextarea');
+
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين جملة تحفيزية عشوائية
+            setRandomMotivationalPhrase();
+            
+            // تحميل المهام المحفوظة أو استخدام المهام الافتراضية
+            loadSavedTasks();
+            
+            // تحميل الملاحظات المحفوظة
+            loadSavedNotes();
+            
+            // إضافة مستمعي الأحداث
+            addTaskBtn.addEventListener('click', addNewTask);
+            newTaskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addNewTask();
+                }
+            });
+            
+            clearCompletedBtn.addEventListener('click', clearCompletedTasks);
+            saveListBtn.addEventListener('click', saveList);
+            changeMotivationBtn.addEventListener('click', setRandomMotivationalPhrase);
+            
+            // حفظ الملاحظات تلقائياً عند التغيير
+            notesTextarea.addEventListener('input', function() {
+                localStorage.setItem('dailyNotes', notesTextarea.value);
+            });
+        });
+
+        // تعيين جملة تحفيزية عشوائية
+        function setRandomMotivationalPhrase() {
+            const randomIndex = Math.floor(Math.random() * motivationalPhrases.length);
+            motivationalText.textContent = motivationalPhrases[randomIndex];
+            
+            // حفظ الجملة الحالية في التخزين المحلي
+            localStorage.setItem('currentMotivation', motivationalPhrases[randomIndex]);
+        }
+
+        // إضافة مهمة جديدة
+        function addNewTask() {
+            const taskText = newTaskInput.value.trim();
+            
+            if (taskText === '') {
+                alert('الرجاء إدخال نص للمهمة');
+                return;
+            }
+            
+            addTaskToList(taskText);
+            newTaskInput.value = '';
+            
+            // حفظ المهام بعد الإضافة
+            saveTasksToLocalStorage();
+        }
+
+        // إضافة مهمة إلى القائمة
+        function addTaskToList(taskText, isCompleted = false) {
+            const taskId = Date.now(); // معرف فريد للمهمة
+            const taskItem = document.createElement('li');
+            taskItem.className = 'task-item';
+            taskItem.dataset.id = taskId;
+            
+            taskItem.innerHTML = `
+                <input type="checkbox" class="task-checkbox" ${isCompleted ? 'checked' : ''}>
+                <span class="task-text" contenteditable="true">${taskText}</span>
+                <div class="task-actions">
+                    <button class="task-action-btn delete-task" title="حذف المهمة">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            taskList.appendChild(taskItem);
+            
+            // إضافة مستمعي الأحداث للمهمة الجديدة
+            const checkbox = taskItem.querySelector('.task-checkbox');
+            const deleteBtn = taskItem.querySelector('.delete-task');
+            const taskTextElement = taskItem.querySelector('.task-text');
+            
+            checkbox.addEventListener('change', saveTasksToLocalStorage);
+            
+            deleteBtn.addEventListener('click', function() {
+                taskItem.remove();
+                saveTasksToLocalStorage();
+            });
+            
+            taskTextElement.addEventListener('blur', saveTasksToLocalStorage);
+            taskTextElement.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    this.blur();
+                }
+            });
+        }
+
+        // مسح المهام المكتملة
+        function clearCompletedTasks() {
+            const completedTasks = document.querySelectorAll('.task-checkbox:checked');
+            
+            if (completedTasks.length === 0) {
+                alert('لا توجد مهام مكتملة للمسح');
+                return;
+            }
+            
+            if (confirm(`هل تريد مسح ${completedTasks.length} مهمة مكتملة؟`)) {
+                completedTasks.forEach(checkbox => {
+                    checkbox.closest('.task-item').remove();
+                });
+                saveTasksToLocalStorage();
+            }
+        }
+
+        // حفظ المهام في التخزين المحلي
+        function saveTasksToLocalStorage() {
+            const tasks = [];
+            const taskItems = document.querySelectorAll('.task-item');
+            
+            taskItems.forEach(item => {
+                const id = item.dataset.id;
+                const text = item.querySelector('.task-text').textContent;
+                const isCompleted = item.querySelector('.task-checkbox').checked;
+                
+                tasks.push({ id, text, isCompleted });
+            });
+            
+            localStorage.setItem('dailyTasks', JSON.stringify(tasks));
+        }
+
+        // تحميل المهام المحفوظة
+        function loadSavedTasks() {
+            const savedTasks = localStorage.getItem('dailyTasks');
+            
+            if (savedTasks) {
+                // مسح القائمة الحالية
+                taskList.innerHTML = '';
+                
+                // تحميل المهام المحفوظة
+                const tasks = JSON.parse(savedTasks);
+                tasks.forEach(task => {
+                    addTaskToList(task.text, task.isCompleted);
+                });
+            } else {
+                // استخدام المهام الافتراضية
+                defaultTasks.forEach(task => {
+                    addTaskToList(task);
+                });
+                saveTasksToLocalStorage();
+            }
+        }
+
+        // تحميل الملاحظات المحفوظة
+        function loadSavedNotes() {
+            const savedNotes = localStorage.getItem('dailyNotes');
+            
+            if (savedNotes) {
+                notesTextarea.value = savedNotes;
+            }
+        }
+
+        // حفظ القائمة الكاملة (المهام والملاحظات)
+        function saveList() {
+            saveTasksToLocalStorage();
+            localStorage.setItem('dailyNotes', notesTextarea.value);
+            
+            // إشعار بالنجاح
+            alert('تم حفظ القائمة بنجاح! 📋');
+        }
+
+        // دالة لمعالجة الأوامر الصوتية/النصية
+        function processCommand(command) {
+            command = command.toLowerCase();
+            
+            if (command.includes('اضيفي') || command.includes('أضيفي') || command.includes('ضيفي')) {
+                // استخراج نص المهمة من الأمر
+                const taskMatch = command.match(/اضيفي (.+)/) || command.match(/أضيفي (.+)/) || command.match(/ضيفي (.+)/);
+                if (taskMatch && taskMatch[1]) {
+                    addTaskToList(taskMatch[1]);
+                    saveTasksToLocalStorage();
+                    return `تمت إضافة المهمة: "${taskMatch[1]}"`;
+                }
+            } else if (command.includes('احذفي') || command.includes('أحذفي') || command.includes('حذفي')) {
+                // البحث عن المهمة وحذفها
+                const taskMatch = command.match(/احذفي (.+)/) || command.match(/أحذفي (.+)/) || command.match(/حذفي (.+)/);
+                if (taskMatch && taskMatch[1]) {
+                    const taskTextToDelete = taskMatch[1];
+                    const tasks = document.querySelectorAll('.task-text');
+                    
+                    for (let task of tasks) {
+                        if (task.textContent.includes(taskTextToDelete)) {
+                            task.closest('.task-item').remove();
+                            saveTasksToLocalStorage();
+                            return `تم حذف المهمة: "${taskTextToDelete}"`;
+                        }
+                    }
+                    
+                    return `لم أجد المهمة: "${taskTextToDelete}"`;
+                }
+            } else if (command.includes('عدلي') || command.includes('أعدلي') || command.includes('غيّري')) {
+                // البحث عن المهمة وتعديلها
+                const taskMatch = command.match(/عدلي (.+) الى (.+)/) || 
+                                 command.match(/أعدلي (.+) الى (.+)/) || 
+                                 command.match(/غيّري (.+) الى (.+)/);
+                
+                if (taskMatch && taskMatch[1] && taskMatch[2]) {
+                    const oldText = taskMatch[1];
+                    const newText = taskMatch[2];
+                    const tasks = document.querySelectorAll('.task-text');
+                    
+                    for (let task of tasks) {
+                        if (task.textContent.includes(oldText)) {
+                            task.textContent = task.textContent.replace(oldText, newText);
+                            saveTasksToLocalStorage();
+                            return `تم تعديل المهمة من "${oldText}" إلى "${newText}"`;
+                        }
+                    }
+                    
+                    return `لم أجد المهمة: "${oldText}"`;
+                }
+            }
+            
+            return "لم أفهم الأمر، يمكنك طلب: 'أضيفي [المهمة]'، 'احذفي [المهمة]'، أو 'عدلي [المهمة القديمة] إلى [المهمة الجديدة]'";
+        }
+
+        // جعل دالة processCommand متاحة عالمياً للاستخدام من وحدة التحكم
+        window.processCommand = processCommand;
+    </script>
+</body>
+</html>

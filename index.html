@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تودو لست فاخرة 🌿✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #FFF8F0;
+      font-family: 'Cairo', sans-serif;
+      color: #4A4A4A;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar الفاخرة */
+    .navbar {
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 30px rgba(180, 160, 130, 0.15);
+      text-align: center;
+    }
+    .navbar a {
+      display: inline-block;
+      padding: 16px 20px;
+      margin: 0 8px;
+      font-size: 17px;
+      color: #8B7B5E;
+      text-decoration: none;
+      border-radius: 16px;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .navbar a:hover, .navbar a.active {
+      background: #B8966B;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 26px;
+      padding: 35px;
+      box-shadow: 0 25px 60px rgba(180, 160, 130, 0.18);
+    }
+
+    h1 {
+      font-size: 29px;
+      color: #B8966B;
+      text-align: center;
+      margin: 20px 0 10px;
+    }
+    .motivation {
+      text-align: center;
+      font-size: 19px;
+      color: #6B7A6B;
+      margin: 20px 0 40px;
+      font-style: italic;
+    }
+
+    h2 {
+      color: #B8966B;
+      font-size: 23px;
+      margin: 30px 0 20px;
+      border-bottom: 2px solid #F0E8E0;
+      padding-bottom: 10px;
+    }
+
+    ul { padding: 0; list-style: none; }
+    li {
+      background: #FBF7F3;
+      margin: 14px 0;
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 5px 18px rgba(180, 160, 130, 0.12);
+      display: flex;
+      align-items: center;
+      font-size: 17.5px;
+      transition: 0.3s;
+    }
+    li input[type="checkbox"] {
+      width: 26px;
+      height: 26px;
+      margin-left: 16px;
+      accent-color: #A8C4A8;
+      cursor: pointer;
+    }
+    li.checked {
+      opacity: 0.65;
+      text-decoration: line-through;
+      background: #F0EEEB;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 20px;
+      border: 1px solid #E8E0D8;
+      border-radius: 18px;
+      background: #FBF7F3;
+      font-size: 17px;
+      resize: vertical;
+      box-shadow: 0 5px 18px rgba(180, 160, 130, 0.1);
+    }
+
+    .footer {
+      text-align: center;
+      margin: 60px 0 20px;
+      color: #8A9A8A;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الناف بار الفاخر -->
+  <div class="navbar">
+    <a href="index2.html" class="active">الاول</a>
+    <a href="./index3.html">📅 الاتاني</a>
+   
+  </div>
+
+  <div class="container">
+    <h1>بسم الله وعلى بركة الله 🌿✨<br>يوم جديد مليان خير وإنجاز وبركة</h1>
+    
+    <p class="motivation">
+      "كل صفحة تقلبيها النهاردة هتفتحلك باب رزق ونجاح جديد بإذن الله"
+    </p>
+
+    <h2>مهامي الدراسية اليوم 📖☕</h2>
+    <ul id="tasks">
+      <li><input type="checkbox"><span>صلاة الفجر + ورد القرآن الصباحي</span></li>
+      <li><input type="checkbox"><span>مراجعة كل المحاضرات اللي فاتت الأسبوع ده</span></li>
+      <li><input type="checkbox"><span>حل 40–50 سؤال على المنصة أو الكتاب</span></li>
+      <li><input type="checkbox"><span>إنهاء فصل كامل + ملخص ورقي ليه</span></li>
+      <li><input type="checkbox"><span>حفظ كل المصطلحات والمعادلات الجديدة</span></li>
+      <li><input type="checkbox"><span>حل امتحان سابق كامل في 90 دقيقة</span></li>
+      <li><input type="checkbox"><span>مراجعة سريعة لكل اللي اتذاكر قبل النوم</span></li>
+    </ul>
+
+    <h2>ملاحظاتي | أفكار | شكر وامتنان ✍🏻🤍</h2>
+    <textarea placeholder="النهاردة أنا شاكرة ربنا على…"></textarea>
+
+    <p class="footer">النهاردة هيبقى يوم عظيم بإذن الله 🤍</p>
+  </div>
+
+<script>
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      this.parentElement.classList.toggle('checked', this.checked);
+    });
+  });
+</script>
+
+</body>
+</html>

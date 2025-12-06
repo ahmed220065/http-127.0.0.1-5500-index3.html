@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تودو لست أنيق — يومي</title>
+
+  <!-- خط عربي أنيق (Tajawal) من Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #FFF8F0;           /* خلفية كريمية فاتحة */
+      --gold: #D6B370;         /* ذهبي/بيج فاتح للعناوين */
+      --muted: #8b7d73;        /* نص ثانوي */
+      --card: #fff;            /* خلفية البطاقات */
+      --accent: #F3EFEA;       /* ظل بسيط لبطاقات */
+      --green: #6aa84f;        /* لون علامة المهمة المكتملة */
+    }
+.navbar {
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 30px rgba(180, 160, 130, 0.15);
+      text-align: center;
+    }
+    .navbar a {
+      display: inline-block;
+      padding: 16px 20px;
+      margin: 0 8px;
+      font-size: 17px;
+      color: #8B7B5E;
+      text-decoration: none;
+      border-radius: 16px;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    .navbar a:hover, .navbar a.active {
+      background: #B8966B;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* عام */
+    html,body{
+      height:100%;
+      margin:0;
+      background:var(--bg);
+      font-family: 'Tajawal', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#3a3a3a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:900px;
+      margin:32px auto;
+      padding:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+      border-radius:16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    /* العنوان الكبير */
+    .title {
+      color:var(--gold);
+      font-size:28px;
+      font-weight:700;
+      text-align:center;
+      margin-bottom:6px;
+      letter-spacing:0.4px;
+    }
+
+    .subtitle {
+      text-align:center;
+      color:var(--muted);
+      margin-bottom:18px;
+      font-size:15px;
+    }
+
+    /* تخطيط القسميّن الرئيسيين */
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+      align-items:start;
+    }
+
+    /* بطاقة المهام */
+    .card {
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+      border: 1px solid var(--accent);
+    }
+
+    .section-title{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:12px;
+      font-weight:600;
+      color:#555;
+    }
+
+    /* قائمة المهام */
+    .tasks {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .task {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      border-radius:10px;
+      transition:background .15s, transform .08s;
+    }
+
+    .task:hover{ transform:translateY(-2px); background:var(--accent); }
+
+    .task .chk {
+      width:24px;
+      height:24px;
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:2px solid #e6e0d8;
+      cursor:pointer;
+      flex-shrink:0;
+      background:#fff;
+    }
+
+    .task.completed .chk{
+      background:var(--green);
+      border-color: rgba(0,0,0,0.05);
+      color:white;
+    }
+
+    .task .text {
+      flex:1;
+      outline:none;
+      min-height:20px;
+      padding:2px 4px;
+      font-size:15px;
+      color:#333;
+    }
+
+    .task .text[contenteditable="true"]{
+      cursor:text;
+    }
+
+    .task .meta {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .task .btn {
+      border:none;
+      background:transparent;
+      cursor:pointer;
+      padding:6px;
+      border-radius:8px;
+      color:var(--muted);
+    }
+
+    .task .btn:hover{ background:rgba(0,0,0,0.03); color:#222; }
+
+    /* تحكمات سريعة أعلى/أسفل */
+    .controls{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .input, textarea, select {
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #eee;
+      background: #fff;
+      font-size:15px;
+      box-sizing:border-box;
+    }
+
+    .row { display:flex; gap:8px; align-items:center; }
+    .btn-primary {
+      background:var(--gold);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn-ghost {
+      background:transparent;
+      border:1px solid #eee;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    /* قسم الملاحظات */
+    .notes textarea {
+      min-height:200px;
+      resize:vertical;
+    }
+
+    /* أسفل الصفحة - الجملة الصغيرة */
+    .bottom {
+      text-align:center;
+      margin-top:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* استجابة */
+    @media (max-width:900px){
+      .grid { grid-template-columns: 1fr; }
+      .container{ margin:18px; padding:18px; }
+    }
+
+  </style>
+</head>
+<body>
+      <div class="navbar">
+    <a href="index2.html" class="active">الاول</a>
+    <a href="./index3.html">📅 الاتاني</a>
+   
+  </div>
+  <main class="container" role="main" aria-labelledby="mainTitle">
+
+    <!-- العنوان الرئيسي (مطابق للنص المطلوب) -->
+    <h1 id="mainTitle" class="title">
+      بسم الله وعلى بركة الله 🌿✨<br>
+      يوم جديد مليان خير وإنجاز وبركة
+    </h1>
+
+    <!-- الجملة التحفيزية (تتغير كل مرة) -->
+    <p id="motivation" class="subtitle" aria-live="polite">
+      استقبل اليوم بابتسامة: "كل بداية فيها نعمة وفرصة جديدة".
+    </p>
+
+    <div class="grid">
+
+      <!-- القسم الأول: المهام الأساسية -->
+      <section class="card" aria-labelledby="tasksTitle">
+        <div class="section-title" id="tasksTitle">📋 المهام الأساسية</div>
+
+        <!-- عناصر التحكم: إضافة مهمة جديدة و استيراد -->
+        <div class="controls">
+          <input id="newTaskInput" class="input" placeholder="أضف مهمة جديدة... (مثلاً: مراجعة ملاحظات المحاضرة)" aria-label="أضف مهمة جديدة">
+          <button id="addTaskBtn" class="btn-primary">أضف</button>
+          <button id="clearCompleted" class="btn-ghost" title="مسح المكتمل">مسح المكتمل</button>
+        </div>
+
+        <!-- استيراد مهام دفعة واحدة -->
+        <div style="margin-top:10px;">
+          <textarea id="bulkTasks" placeholder="ألصق مهام مفصولة بسطر جديد هنا لاستيرادها تلقائيًا..." aria-label="استيراد مهام"></textarea>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button id="importBtn" class="btn-primary">استيراد المهام</button>
+            <button id="clearAll" class="btn-ghost">مسح الكل</button>
+          </div>
+        </div>
+
+        <!-- قائمة المهام -->
+        <div class="tasks" id="tasksList" style="margin-top:14px;">
+          <!-- عناصر افتراضية جاهزة (يمكن تعبئتها) -->
+          <!-- سيتم توليدها بواسطة JS (6 صفوف افتراضية) -->
+        </div>
+
+        <div style="margin-top:12px; color:var(--muted); font-size:13px;">
+          استخدم أيقونة ✓ لتمييز كمكتمل — اضغط على النص للتعديل، وسحبه عامة للحفظ.
+        </div>
+      </section>
+
+      <!-- القسم الثاني: ملاحظات اليوم / شكر وامتنان -->
+      <aside class="card notes" aria-labelledby="notesTitle">
+        <div class="section-title" id="notesTitle">✨ ملاحظات اليوم • شكر وامتنان</div>
+        <textarea id="notesArea" placeholder="اكتب هنا ما يرد لقلبك: أفكار، ملاحظات، لحظات شكر..." aria-label="ملاحظات اليوم"></textarea>
+
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button id="saveNotes" class="btn-primary">حفظ الملاحظات</button>
+          <button id="clearNotes" class="btn-ghost">مسح الملاحظات</button>
+        </div>
+
+        <!-- استيراد سريع: لو المستخدم كتب مهام في المحادثة -->
+        <div style="margin-top:18px; color:var(--muted); font-size:13px;">
+          عند لصق قائمة مهام هنا أو في خانة الاستيراد، اضغط "استيراد المهام" وسيتم إضافتها تلقائيًا في المهام الأساسية. 🌿
+        </div>
+      </aside>
+
+    </div> <!-- .grid -->
+
+    <!-- السطر الصغير في الأسفل -->
+    <div class="bottom">النهاردة هيبقى يوم عظيم بإذن الله 🤍</div>
+  </main>
+
+  <script>
+    /******************************
+     * بيانات افتراضية + أدوات
+     ******************************/
+    const DEFAULT_TASKS = [
+      'مهمة ١ — اكتب هنا ما عليك',
+      'مهمة ٢ — اكتب هنا ما عليك',
+      'مهمة ٣ — اكتب هنا ما عليك',
+      'مهمة ٤ — اكتب هنا ما عليك',
+      'مهمة ٥ — اكتب هنا ما عليك',
+      'مهمة ٦ — اكتب هنا ما عليك'
+    ];
+
+    const MOTIVATIONS = [
+      'ابدأ بخطوة صغيرة — كل خطوة بتقربك.',
+      'القليل اليوم أفضل من الكتير غداً.',
+      'تنفس بعمق وابتسم — الطاقة الجيدة جذابة.',
+      'كل إنجاز مهما كان بسيط يضيف لك ثقة.',
+      'نظم وقتك بحب، وإفعل الآن ما يمكنك فعله.',
+      'مهارة اليوم: الاستمرارية وليست المثالية.'
+    ];
+
+    /******************************
+     * عناصر DOM
+     ******************************/
+    const tasksList = document.getElementById('tasksList');
+    const newTaskInput = document.getElementById('newTaskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const clearCompletedBtn = document.getElementById('clearCompleted');
+    const importBtn = document.getElementById('importBtn');
+    const bulkTasks = document.getElementById('bulkTasks');
+    const clearAllBtn = document.getElementById('clearAll');
+
+    const notesArea = document.getElementById('notesArea');
+    const saveNotesBtn = document.getElementById('saveNotes');
+    const clearNotesBtn = document.getElementById('clearNotes');
+
+    const motivationEl = document.getElementById('motivation');
+
+    /******************************
+     * تخزين محلي — مفتاح
+     ******************************/
+    const STORAGE_KEY = 'luxtodo_v1_data';
+
+    /******************************
+     * وظائف المساعدة
+     ******************************/
+    function saveData(data){
+      try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }catch(e){
+        console.warn('تعذر حفظ البيانات في localStorage', e);
+      }
+    }
+
+    function loadData(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return null;
+        return JSON.parse(raw);
+      }catch(e){
+        console.warn('خطأ في قراءة بيانات localStorage', e);
+        return null;
+      }
+    }
+
+    function getInitialData(){
+      const stored = loadData();
+      if(stored) return stored;
+      // بيانات افتراضية أول مرة
+      return {
+        tasks: DEFAULT_TASKS.map(t => ({text:t, done:false, id: cryptoRandomId()})),
+        notes: '',
+        lastMotivationIndex: null
+      };
+    }
+
+    /******************************
+     * توليد id آمن
+     ******************************/
+    function cryptoRandomId(){
+      // توليد id بسيط بواسطة التاريخ والعشوائي
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,9);
+    }
+
+    /******************************
+     * رسم المهمة في الـ DOM
+     ******************************/
+    function createTaskElement(task){
+      const el = document.createElement('div');
+      el.className = 'task';
+      if(task.done) el.classList.add('completed');
+      el.dataset.id = task.id;
+
+      // خانة الاختيار
+      const chk = document.createElement('button');
+      chk.className = 'chk';
+      chk.title = task.done ? 'مكتملة' : 'وسم كمكتملة';
+      chk.innerHTML = task.done ? '✓' : '';
+      chk.addEventListener('click', () => {
+        task.done = !task.done;
+        saveAndRender();
+      });
+
+      // النص — محتوى قابل للتحرير
+      const txt = document.createElement('div');
+      txt.className = 'text';
+      txt.contentEditable = true;
+      txt.spellcheck = false;
+      txt.innerText = task.text;
+      txt.addEventListener('input', () => {
+        task.text = txt.innerText.trim();
+        saveData(appState);
+      });
+      // مسك Enter لمنع السطر الجديد (التصرف البسيط)
+      txt.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter'){ e.preventDefault(); txt.blur(); }
+      });
+
+      // أزرار صغيرة: حذف
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn';
+      delBtn.title = 'حذف المهمة';
+      delBtn.innerText = '🗑';
+      delBtn.addEventListener('click', () => {
+        // حذف من الحالة
+        appState.tasks = appState.tasks.filter(t => t.id !== task.id);
+        saveAndRender();
+      });
+
+      meta.appendChild(delBtn);
+
+      el.appendChild(chk);
+      el.appendChild(txt);
+      el.appendChild(meta);
+
+      return el;
+    }
+
+    /******************************
+     * الوضع العام للتطبيق
+     ******************************/
+    let appState = getInitialData();
+
+    function renderTasks(){
+      tasksList.innerHTML = '';
+      if(!appState.tasks || appState.tasks.length === 0){
+        const empty = document.createElement('div');
+        empty.style.color = 'var(--muted)';
+        empty.style.padding = '14px';
+        empty.innerText = 'لا توجد مهام — أضف مهمة جديدة أو استورد قائمة.';
+        tasksList.appendChild(empty);
+        return;
+      }
+      appState.tasks.forEach(task => {
+        const el = createTaskElement(task);
+        tasksList.appendChild(el);
+      });
+    }
+
+    function saveAndRender(){
+      saveData(appState);
+      renderTasks();
+      notesArea.value = appState.notes || '';
+    }
+
+    /******************************
+     * أحداث التحكم
+     ******************************/
+    addTaskBtn.addEventListener('click', () => {
+      const txt = newTaskInput.value.trim();
+      if(!txt) return;
+      appState.tasks.unshift({text: txt, done:false, id: cryptoRandomId()});
+      newTaskInput.value = '';
+      saveAndRender();
+    });
+
+    newTaskInput.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') addTaskBtn.click();
+    });
+
+    clearCompletedBtn.addEventListener('click', () => {
+      appState.tasks = appState.tasks.filter(t => !t.done);
+      saveAndRender();
+    });
+
+    importBtn.addEventListener('click', () => {
+      const raw = bulkTasks.value.trim();
+      if(!raw) return;
+      // افصل حسب السطر الجديد — كل سطر مهمة منفصلة
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      // أضفهم في بداية القائمة
+      const toAdd = lines.map(line => ({text: line, done:false, id: cryptoRandomId()}));
+      appState.tasks = [...toAdd, ...appState.tasks];
+      bulkTasks.value = '';
+      saveAndRender();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if(!confirm('هل تريد مسح كل المهام؟')) return;
+      appState.tasks = [];
+      saveAndRender();
+    });
+
+    // ملاحظات
+    saveNotesBtn.addEventListener('click', () => {
+      appState.notes = notesArea.value;
+      saveAndRender();
+    });
+    clearNotesBtn.addEventListener('click', () => {
+      notesArea.value = '';
+      appState.notes = '';
+      saveAndRender();
+    });
+
+    /******************************
+     * توليد عبارة تحفيزية عشوائية مع تباعد لتغيير كل مرة
+     ******************************/
+    function pickMotivation(){
+      // حاول ألا يكرر العبارة نفسها مرتين على التوالي
+      let idx = Math.floor(Math.random() * MOTIVATIONS.length);
+      if(appState.lastMotivationIndex !== null && MOTIVATIONS.length > 1){
+        if(idx === appState.lastMotivationIndex){
+          idx = (idx + 1) % MOTIVATIONS.length;
+        }
+      }
+      appState.lastMotivationIndex = idx;
+      saveData(appState);
+      motivationEl.innerText = MOTIVATIONS[idx];
+    }
+
+    /******************************
+     * تحميل أولي
+     ******************************/
+    function init(){
+      // إنزال الملاحظات
+      notesArea.value = appState.notes || '';
+
+      // جلب عبارة تحفيزية (لو مخزنة استخدمها، وإلا اختَر جديدة)
+      if(appState.lastMotivationIndex != null){
+        motivationEl.innerText = MOTIVATIONS[appState.lastMotivationIndex] || MOTIVATIONS[0];
+      } else {
+        pickMotivation();
+      }
+
+      renderTasks();
+
+      // حفظ تلقائي كل بضع ثواني (احتياطي)
+      setInterval(() => saveData(appState), 5000);
+    }
+
+    // تفعيل الاختصار S لحفظ سريع (ctrl/cmd+S ممنوع لأنه يحفظ الصفحة)
+    document.addEventListener('keydown', (e) => {
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveAndRender();
+        // إشعار صغير بصري
+        motivationEl.innerText = 'تم الحفظ بنجاح ✨';
+        setTimeout(() => {
+          if(appState.lastMotivationIndex != null) {
+            motivationEl.innerText = MOTIVATIONS[appState.lastMotivationIndex];
+          }
+        }, 1000);
+      }
+      // مفتاح M يلغي ويجلب عبارة تحفيزية جديدة
+      if(e.key.toLowerCase() === 'm'){
+        pickMotivation();
+      }
+    });
+
+    // تحميل التطبيق
+    init();
+
+    // عند إغلاق الصفحة، احفظ الحالة
+    window.addEventListener('beforeunload', () => saveData(appState));
+
+  </script>
+</body>
+</html>
